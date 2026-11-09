@@ -27,19 +27,6 @@ grow_vertical = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=438556310]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1308212398]
-custom_minimum_size = Vector2(300, 50)
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="MessageNameField" type="TextEdit" parent="VBoxContainer/HBoxContainer/MarginContainer" unique_id=984483968]
-unique_name_in_owner = true
-layout_mode = 2
-placeholder_text = "name"
-
 [node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=2076674735]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
@@ -62,6 +49,15 @@ theme_override_constants/margin_right = 50
 layout_mode = 2
 text = "Send"
 
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=1882922604]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="LeaveButton" type="Button" parent="VBoxContainer/MarginContainer3" unique_id=842619342]
+layout_mode = 2
+text = "Leave"
+
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1863657412]
 unique_name_in_owner = true
 layout_mode = 2
@@ -76,3 +72,4 @@ size_flags_horizontal = 3
 layout_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/MarginContainer2/SendButton" to="." method="_on_send_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer3/LeaveButton" to="." method="_on_leave_button_pressed"]

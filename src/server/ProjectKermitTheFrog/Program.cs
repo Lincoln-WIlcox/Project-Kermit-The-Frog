@@ -1,3 +1,4 @@
+using ProjectKermitTheFrog;
 using ProjectKermitTheFrog.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddSingleton<RoomManager>();
 
 var app = builder.Build();
 

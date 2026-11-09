@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj": {}
+    "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj": {}
   },
   "projects": {
-    "C:\\Users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj": {
+    "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj",
+        "projectUniqueName": "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj",
         "projectName": "ProjectKermitTheFrog",
-        "projectPath": "C:\\Users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj",
+        "projectPath": "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\ProjectKermitTheFrog.csproj",
         "packagesPath": "C:\\Users\\linco\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\obj\\",
+        "outputPath": "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\linco\\AppData\\Roaming\\NuGet\\NuGet.Config"

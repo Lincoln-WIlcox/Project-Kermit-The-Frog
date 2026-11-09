@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://ce3rrg6iqpsw3" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b1knfqx6cgpdl" path="res://MessageBoard/message_board.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://co3kog5fejrc8" path="res://RoomList/room_list.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node" unique_id=1823766769]
 script = ExtResource("1_0xm2m")
 
 [node name="MessageBoard" parent="." unique_id=2075059041 instance=ExtResource("1_ig7tw")]
+visible = false
 
+[node name="RoomList" parent="." unique_id=1670141812 instance=ExtResource("3_h2yge")]
+
+[connection signal="leave_pressed" from="MessageBoard" to="." method="_on_message_board_leave_pressed"]
 [connection signal="message_sent" from="MessageBoard" to="." method="_on_message_board_message_sent"]
+[connection signal="join_pressed" from="RoomList" to="." method="_on_room_list_join_pressed"]
+[connection signal="room_listing_posted" from="RoomList" to="." method="_on_room_list_room_listing_posted"]
