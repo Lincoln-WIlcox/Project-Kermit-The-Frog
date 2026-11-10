@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace ProjectKermitTheFrog.Hubs;
 
-public class ChatHub : Hub
+public class ChatHub : Hub<IGameClient>
 {
     private readonly RoomManager _roomManager;
 
@@ -15,8 +15,7 @@ public class ChatHub : Hub
     {
         await base.OnConnectedAsync();
 
-        List<string> roomNames = _roomManager.Rooms.Select(r => r.Name).ToList();
-        await Clients.Caller.SendAsync("SetRoomList", roomNames);
+        await _roomManager.SetRoomList(Context.ConnectionId);
     }
 
     public async Task SendMessage(string message)
@@ -32,8 +31,7 @@ public class ChatHub : Hub
             return;
 
         ChatMessage chatMessage = new ChatMessage { Author = player, Message = message };
-        room.AddMessage(chatMessage);
-        await Clients.Group(room.Name).SendAsync("ReceiveMessage", player.Name, message);
+        await room.AddMessage(chatMessage);
     }
 
     public async Task AddRoom(string roomName)
@@ -41,9 +39,7 @@ public class ChatHub : Hub
         if (_roomManager.RoomNameInUse(roomName))
             return;
 
-        Room newRoom = new Room { Players = [], Name = roomName };
-        _roomManager.Rooms.Add(newRoom);
-        await Clients.All.SendAsync("AddRoomListing", newRoom.Name);
+        _roomManager.CreateRoom(roomName);
     }
 
     public async Task ConnectPlayer(string roomName, string playerName)
@@ -54,15 +50,8 @@ public class ChatHub : Hub
             return;
 
         Player newPlayer = new Player { Name = playerName, ConnectionId = Context.ConnectionId };
-        room.Players.Add(newPlayer);
+        room.AddPlayer(newPlayer);
         Context.Items["Player"] = newPlayer;
-
-        List<List<string>> messageHistory = room
-            .ChatHistory.Select(cm => new List<string> { cm.Author.Name, cm.Message })
-            .ToList();
-        await Clients.Caller.SendAsync("SetMessageHistory", messageHistory);
-
-        await Groups.AddToGroupAsync(Context.ConnectionId, room.Name);
     }
 
     public async Task DisconnectPlayer()
@@ -90,14 +79,7 @@ public class ChatHub : Hub
         if (room == null)
             return;
 
-        await Groups.RemoveFromGroupAsync(Context.ConnectionId, room.Name);
-        room.Players.Remove(player);
-
-        if (room.Players.Count == 0)
-        {
-            _roomManager.Rooms.Remove(room);
-            await Clients.All.SendAsync("RemoveRoomListing", room.Name);
-        }
+        room.RemovePlayer(player);
     }
 
     private Player? GetContextPlayer()

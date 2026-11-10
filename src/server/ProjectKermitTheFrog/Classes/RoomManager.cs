@@ -1,19 +1,25 @@
+using Microsoft.AspNetCore.SignalR;
+
 namespace ProjectKermitTheFrog;
 
 public class RoomManager
 {
-    public List<Room> Rooms { get; set; }
+    private readonly IRoomManagerNotifier _roomManagerNotifier;
+    private readonly RoomFactory _roomFactory;
 
-    public RoomManager()
+    private List<Room> Rooms { get; set; } = [];
+
+    public RoomManager(IRoomManagerNotifier roomManagerNotifier, RoomFactory roomFactory)
     {
-        Rooms = new List<Room> { };
+        _roomManagerNotifier = roomManagerNotifier;
+        _roomFactory = roomFactory;
     }
 
     public Room? GetRoomWithPlayer(Player player)
     {
         foreach (Room room in Rooms)
         {
-            if (room.Players.Contains(player))
+            if (room.HasPlayer(player))
             {
                 return room;
             }
@@ -30,5 +36,36 @@ public class RoomManager
     public bool RoomNameInUse(string roomName)
     {
         return Rooms.Any(room => room.Name == roomName);
+    }
+
+    public async Task<Room> CreateRoom(string roomName)
+    {
+        Room newRoom = _roomFactory.CreateRoom(roomName);
+        await AddRoom(newRoom);
+        return newRoom;
+    }
+
+    public Task AddRoom(Room room)
+    {
+        Rooms.Add(room);
+        room.roomEmpty += OnRoomBecomeEmpty;
+        return _roomManagerNotifier.SendRoomCreated(room.Name);
+    }
+
+    public Task RemoveRoom(Room room)
+    {
+        Rooms.Remove(room);
+        room.roomEmpty -= OnRoomBecomeEmpty;
+        return _roomManagerNotifier.SendRoomRemoved(room.Name);
+    }
+
+    public Task SetRoomList(string connectionId)
+    {
+        return _roomManagerNotifier.SendRoomList(Rooms.Select(r => r.Name).ToArray(), connectionId);
+    }
+
+    private async void OnRoomBecomeEmpty(Room room)
+    {
+        await RemoveRoom(room);
     }
 }

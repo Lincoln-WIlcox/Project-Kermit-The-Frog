@@ -29,6 +29,11 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<RoomManager>();
 
+builder.Services.AddSingleton<IRoomManagerNotifier, RoomManagerNotifier<ChatHub, IGameClient>>();
+builder.Services.AddSingleton<RoomFactory>();
+
+builder.Services.AddSingleton<IRoomNotifier, RoomNotifier<ChatHub, IGameClient>>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -37,7 +42,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("Frontend");
 
