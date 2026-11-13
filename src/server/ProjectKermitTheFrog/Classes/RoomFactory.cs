@@ -1,6 +1,11 @@
 namespace ProjectKermitTheFrog;
 
-public class RoomFactory
+public interface IRoomFactory
+{
+    public IRoom CreateRoom(string Name);
+}
+
+public class RoomFactory : IRoomFactory
 {
     private readonly IRoomNotifier _roomNotifier;
 
@@ -9,7 +14,7 @@ public class RoomFactory
         _roomNotifier = roomNotifier;
     }
 
-    public Room CreateRoom(string Name)
+    public IRoom CreateRoom(string Name)
     {
         return new Room(_roomNotifier) { Name = Name };
     }

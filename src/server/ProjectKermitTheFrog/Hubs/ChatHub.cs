@@ -20,17 +20,17 @@ public class ChatHub : Hub<IGameClient>
 
     public async Task SendMessage(string message)
     {
-        Player? player = GetContextPlayer();
+        IPlayer? player = GetContextPlayer();
 
         if (player == null)
             return;
 
-        Room? room = _roomManager.GetRoomWithPlayer(player);
+        IRoom? room = _roomManager.GetRoomWithPlayer(player);
 
         if (room == null)
             return;
 
-        ChatMessage chatMessage = new ChatMessage { Author = player, Message = message };
+        ChatMessage chatMessage = new ChatMessage(player.Name, message);
         await room.AddMessage(chatMessage);
     }
 
@@ -39,50 +39,52 @@ public class ChatHub : Hub<IGameClient>
         if (_roomManager.RoomNameInUse(roomName))
             return;
 
-        _roomManager.CreateRoom(roomName);
+        await _roomManager.CreateRoom(roomName);
     }
 
     public async Task ConnectPlayer(string roomName, string playerName)
     {
-        Room? room = _roomManager.GetRoomByName(roomName);
+        IRoom? room = _roomManager.GetRoomByName(roomName);
 
         if (room == null || room.HasPlayerWithName(playerName))
             return;
 
-        Player newPlayer = new Player { Name = playerName, ConnectionId = Context.ConnectionId };
-        room.AddPlayer(newPlayer);
+        IPlayer newPlayer = new Player(playerName, Context.ConnectionId);
+        await room.AddPlayer(newPlayer);
         Context.Items["Player"] = newPlayer;
     }
 
-    public async Task DisconnectPlayer()
+    public Task DisconnectPlayer()
     {
-        await RemovePlayer();
+        RemovePlayer();
+        return Task.CompletedTask;
     }
 
     public override async Task OnDisconnectedAsync(Exception? exception)
     {
-        await RemovePlayer();
+        RemovePlayer();
 
         await base.OnDisconnectedAsync(exception);
     }
 
-    private async Task RemovePlayer()
+    private void RemovePlayer()
     {
-        Player? player = GetContextPlayer();
+        IPlayer? player = GetContextPlayer();
 
         if (player == null)
             return;
 
         Context.Items["Player"] = null;
-        Room? room = _roomManager.GetRoomWithPlayer(player);
+        IRoom? room = _roomManager.GetRoomWithPlayer(player);
 
         if (room == null)
             return;
 
         room.RemovePlayer(player);
+        return;
     }
 
-    private Player? GetContextPlayer()
+    private IPlayer? GetContextPlayer()
     {
         return Context.Items["Player"] as Player;
     }

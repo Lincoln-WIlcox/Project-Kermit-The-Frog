@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectKermitTheFrog", "ProjectKermitTheFrog\ProjectKermitTheFrog.csproj", "{E195EB3A-90A2-4441-8B79-882E787055A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectKermitTheFrog.Tests", "ProjectKermitTheFrog.Tests\ProjectKermitTheFrog.Tests.csproj", "{8A7D6862-B47A-4F49-905E-82CD93100652}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E195EB3A-90A2-4441-8B79-882E787055A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E195EB3A-90A2-4441-8B79-882E787055A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E195EB3A-90A2-4441-8B79-882E787055A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E195EB3A-90A2-4441-8B79-882E787055A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A7D6862-B47A-4F49-905E-82CD93100652}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A7D6862-B47A-4F49-905E-82CD93100652}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A7D6862-B47A-4F49-905E-82CD93100652}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A7D6862-B47A-4F49-905E-82CD93100652}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1C069F26-6995-4C1B-85F8-1F7D977341E7}
+	EndGlobalSection
+EndGlobal
