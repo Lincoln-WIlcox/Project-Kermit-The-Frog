@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v8.0": {
       "ProjectKermitTheFrog/1.0.0": {
         "dependencies": {
+          "Microsoft.Extensions.TimeProvider.Testing": "11.0.0",
           "Swashbuckle.AspNetCore": "6.4.0"
         },
         "runtime": {
@@ -15,6 +16,14 @@
         }
       },
       "Microsoft.Extensions.ApiDescription.Server/6.0.5": {},
+      "Microsoft.Extensions.TimeProvider.Testing/11.0.0": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.TimeProvider.Testing.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.56003"
+          }
+        }
+      },
       "Microsoft.OpenApi/1.2.3": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.OpenApi.dll": {
@@ -75,6 +84,13 @@
       "sha512": "sha512-Ckb5EDBUNJdFWyajfXzUIMRkhf52fHZOQuuZg/oiu8y7zDCVwD0iHhew6MnThjHmevanpxL3f5ci2TtHQEN6bw==",
       "path": "microsoft.extensions.apidescription.server/6.0.5",
       "hashPath": "microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512"
+    },
+    "Microsoft.Extensions.TimeProvider.Testing/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GMXLbXAPI1GrcNQJQCHr0jgH/5fdPAGI4easP0KwMeJ6neSeWFeZcd8PhxDlII8TVXO1UctHl/4OC0sYZS4iuA==",
+      "path": "microsoft.extensions.timeprovider.testing/11.0.0",
+      "hashPath": "microsoft.extensions.timeprovider.testing.11.0.0.nupkg.sha512"
     },
     "Microsoft.OpenApi/1.2.3": {
       "type": "package",

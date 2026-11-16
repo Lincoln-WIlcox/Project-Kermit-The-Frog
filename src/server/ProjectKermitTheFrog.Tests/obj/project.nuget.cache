@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "kplZ60d/H0OiTqFm3/4lA+N6nmPHwvVcaLyvQZsdJXjs2nYPQcgkzTqYg/9rUcKD6Sj6Q1F8b/6HzDn6F0DLBw==",
+  "dgSpecHash": "9PNO4262BJ2M19PLs1D9mer2R551Cik//TuE7RHd8sgY496gsf9k+NOlKtKLiowbjGJHbI8xecFDEmicVmo3yA==",
   "success": true,
   "projectFilePath": "C:\\users\\linco\\ProjectKermitTheFrog\\src\\server\\ProjectKermitTheFrog.Tests\\ProjectKermitTheFrog.Tests.csproj",
   "expectedPackageFiles": [
@@ -8,6 +8,7 @@
     "C:\\Users\\linco\\.nuget\\packages\\coverlet.collector\\6.0.0\\coverlet.collector.6.0.0.nupkg.sha512",
     "C:\\Users\\linco\\.nuget\\packages\\microsoft.codecoverage\\17.6.0\\microsoft.codecoverage.17.6.0.nupkg.sha512",
     "C:\\Users\\linco\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "C:\\Users\\linco\\.nuget\\packages\\microsoft.extensions.timeprovider.testing\\11.0.0\\microsoft.extensions.timeprovider.testing.11.0.0.nupkg.sha512",
     "C:\\Users\\linco\\.nuget\\packages\\microsoft.net.test.sdk\\17.6.0\\microsoft.net.test.sdk.17.6.0.nupkg.sha512",
     "C:\\Users\\linco\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
     "C:\\Users\\linco\\.nuget\\packages\\microsoft.netcore.targets\\1.1.0\\microsoft.netcore.targets.1.1.0.nupkg.sha512",

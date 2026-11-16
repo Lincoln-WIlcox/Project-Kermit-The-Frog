@@ -8,6 +8,7 @@ public interface IRoom
     event Action<IRoom, IPlayer>? PlayerJoined;
     Task AddPlayer(IPlayer player);
     void RemovePlayer(IPlayer player);
+    bool HasPlayers();
     bool HasPlayer(IPlayer player);
     bool HasPlayerWithName(string playerName);
     Task AddMessage(ChatMessage chatMessage);
@@ -45,6 +46,11 @@ public class Room : IRoom
 
         if (Players.Count == 0)
             RoomEmpty?.Invoke(this);
+    }
+
+    public bool HasPlayers()
+    {
+        return Players.Count > 0;
     }
 
     public bool HasPlayer(IPlayer player)

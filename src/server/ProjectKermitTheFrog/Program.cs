@@ -18,10 +18,11 @@ builder.Services.AddCors(options =>
     );
 });
 
-builder.Services.AddSingleton<RoomManager>();
+builder.Services.AddSingleton<IRoomManager, RoomManager>();
 builder.Services.AddSingleton<IRoomManagerNotifier, RoomManagerNotifier<ChatHub, IGameClient>>();
 builder.Services.AddSingleton<IRoomFactory, RoomFactory>();
 builder.Services.AddSingleton<IRoomNotifier, RoomNotifier<ChatHub, IGameClient>>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 

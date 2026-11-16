@@ -4,9 +4,11 @@ namespace ProjectKermitTheFrog.Hubs;
 
 public class ChatHub : Hub<IGameClient>
 {
-    private readonly RoomManager _roomManager;
+    public const string PlayerContextIndex = "Player";
 
-    public ChatHub(RoomManager roomManager)
+    private readonly IRoomManager _roomManager;
+
+    public ChatHub(IRoomManager roomManager)
     {
         _roomManager = roomManager;
     }
@@ -36,9 +38,6 @@ public class ChatHub : Hub<IGameClient>
 
     public async Task AddRoom(string roomName)
     {
-        if (_roomManager.RoomNameInUse(roomName))
-            return;
-
         await _roomManager.CreateRoom(roomName);
     }
 
@@ -74,7 +73,7 @@ public class ChatHub : Hub<IGameClient>
         if (player == null)
             return;
 
-        Context.Items["Player"] = null;
+        Context.Items[PlayerContextIndex] = null;
         IRoom? room = _roomManager.GetRoomWithPlayer(player);
 
         if (room == null)
@@ -86,6 +85,6 @@ public class ChatHub : Hub<IGameClient>
 
     private IPlayer? GetContextPlayer()
     {
-        return Context.Items["Player"] as Player;
+        return Context.Items[PlayerContextIndex] as IPlayer;
     }
 }

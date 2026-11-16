@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProjectKermitTheFrog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc1780ba4bc65fd109c58a8122d3e04891bc56b3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e87c5c3b78d96641554a70d4521a964de6c32be")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProjectKermitTheFrog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProjectKermitTheFrog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
