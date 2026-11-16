@@ -19,7 +19,7 @@ public interface IRoomManager
 
 public class RoomManager : IRoomManager
 {
-    public const int RoomExpirationMinutes = 1;
+    public const int RoomExpirationMinutes = 10;
 
     private readonly IRoomManagerNotifier _roomManagerNotifier;
     private readonly IRoomFactory _roomFactory;
