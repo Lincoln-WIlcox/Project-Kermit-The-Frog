@@ -37,13 +37,14 @@ public class RoomTests
         );
         IReadOnlyCollection<string> connectionIds = players.Select(p => p.ConnectionId).ToList();
 
-        ChatMessage chatMessage = new ChatMessage("Author", "Message");
+        IPlayer player = Substitute.For<IPlayer>();
+        ChatMessage chatMessage = new ChatMessage(player, "Message");
         await _room.AddMessage(chatMessage);
 
         await _roomNotifier
             .Received(1)
             .SendMessage(
-                chatMessage.AuthorName,
+                chatMessage.Player.Name,
                 chatMessage.Message,
                 Arg.Is<IReadOnlyCollection<string>>(c => c.SequenceEqual(connectionIds))
             );
@@ -83,7 +84,10 @@ public class RoomTests
     {
         const int AddTimes = 5;
 
-        IPlayer player = new Player("name", "connectionId");
+        CancellationTokenSource cts = new CancellationTokenSource();
+        CancellationToken cancellationToken = cts.Token;
+
+        IPlayer player = new Player("name", "connectionId", cancellationToken);
 
         for (int i = 0; i < AddTimes; i++)
         {

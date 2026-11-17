@@ -2,12 +2,12 @@ namespace ProjectKermitTheFrog;
 
 public class ChatMessage
 {
-    public string AuthorName { get; set; }
+    public IPlayer Player { get; set; }
     public string Message { get; set; }
 
-    public ChatMessage(string authorName, string message)
+    public ChatMessage(IPlayer player, string message)
     {
-        AuthorName = authorName;
+        Player = player;
         Message = message;
     }
 }

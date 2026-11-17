@@ -6,6 +6,7 @@ public interface IRoomNotifier
 {
     Task SendMessage(string playerName, string message, IReadOnlyCollection<string> connectionIds);
     Task SetMessageHistory(IReadOnlyCollection<ChatMessage> chatHistory, string connectionId);
+    Task SetMessagesSentCount(int count, string connectionId);
 }
 
 public class RoomNotifier<THub, TClient> : IRoomNotifier
@@ -30,6 +31,14 @@ public class RoomNotifier<THub, TClient> : IRoomNotifier
 
     public Task SetMessageHistory(IReadOnlyCollection<ChatMessage> chatHistory, string connectionId)
     {
-        return _hubContext.Clients.Client(connectionId).SetMessageHistory(chatHistory);
+        List<ChatMessageDTO> chatHistoryDTOs = chatHistory
+            .Select(cm => new ChatMessageDTO(cm))
+            .ToList();
+        return _hubContext.Clients.Client(connectionId).SetMessageHistory(chatHistoryDTOs);
+    }
+
+    public Task SetMessagesSentCount(int count, string connectionId)
+    {
+        return _hubContext.Clients.Client(connectionId).SetMessagesSentCount(count);
     }
 }

@@ -32,7 +32,7 @@ public class ChatHub : Hub<IGameClient>
         if (room == null)
             return;
 
-        ChatMessage chatMessage = new ChatMessage(player.Name, message);
+        ChatMessage chatMessage = new ChatMessage(player, message);
         await room.AddMessage(chatMessage);
     }
 
@@ -45,12 +45,30 @@ public class ChatHub : Hub<IGameClient>
     {
         IRoom? room = _roomManager.GetRoomByName(roomName);
 
-        if (room == null || room.HasPlayerWithName(playerName))
+        if (room == null)
             return;
 
-        IPlayer newPlayer = new Player(playerName, Context.ConnectionId);
-        await room.AddPlayer(newPlayer);
-        Context.Items["Player"] = newPlayer;
+        IPlayer? existingPlayer = room.GetPlayerWithName(playerName);
+        IPlayer usingPlayer;
+
+        if (existingPlayer != null)
+        {
+            if (!existingPlayer.Connected)
+                existingPlayer.ConnectPlayer(Context.ConnectionId, Context.ConnectionAborted);
+            usingPlayer = existingPlayer;
+        }
+        else
+        {
+            IPlayer newPlayer = new Player(
+                playerName,
+                Context.ConnectionId,
+                Context.ConnectionAborted
+            );
+            await room.AddPlayer(newPlayer);
+            usingPlayer = newPlayer;
+        }
+
+        Context.Items["Player"] = usingPlayer;
     }
 
     public Task DisconnectPlayer()
@@ -74,12 +92,8 @@ public class ChatHub : Hub<IGameClient>
             return;
 
         Context.Items[PlayerContextIndex] = null;
-        IRoom? room = _roomManager.GetRoomWithPlayer(player);
 
-        if (room == null)
-            return;
-
-        room.RemovePlayer(player);
+        player.DisconnectPlayer();
         return;
     }
 

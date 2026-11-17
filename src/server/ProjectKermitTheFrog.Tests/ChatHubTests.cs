@@ -32,7 +32,7 @@ public class ChatHubTests
         await _chatHub.SendMessage(message);
         await room.Received()
             .AddMessage(
-                Arg.Is<ChatMessage>(cm => cm.AuthorName == player.Name && cm.Message == message)
+                Arg.Is<ChatMessage>(cm => cm.Player.Name == player.Name && cm.Message == message)
             );
     }
 
@@ -65,6 +65,7 @@ public class ChatHubTests
         const string playerName = "my cool player name";
         IRoom room = Substitute.For<IRoom>();
 
+        room.GetPlayerWithName(playerName).Returns(null as IPlayer);
         _roomManager.GetRoomByName(roomName).Returns(room);
         await _chatHub.ConnectPlayer(roomName, playerName);
 
@@ -84,6 +85,54 @@ public class ChatHubTests
     }
 
     [Fact]
+    public async void ConnectPlayer_RoomHasPlayerWithName_ReconnectsPlayer()
+    {
+        const string roomName = "my cool room name";
+        const string playerName = "my cool player name";
+        const string connectionId = "my cool connection id";
+
+        CancellationToken cancellationToken = new();
+        _context.ConnectionId.Returns(connectionId);
+        _context.ConnectionAborted.Returns(cancellationToken);
+
+        IPlayer player = Substitute.For<IPlayer>();
+        IRoom room = Substitute.For<IRoom>();
+
+        player.Connected.Returns(false);
+        _roomManager.GetRoomByName(roomName).Returns(room);
+        room.GetPlayerWithName(playerName).Returns(player);
+        await _chatHub.ConnectPlayer(roomName, playerName);
+
+        player.Received().ConnectPlayer(connectionId, cancellationToken);
+    }
+
+    [Fact]
+    public async void ConnectPlayer_PlayerConnectedWithName_NoThrow()
+    {
+        const string roomName = "my cool room name";
+        const string playerName = "my cool player name";
+        const string connectionId = "my cool connection id";
+
+        CancellationToken cancellationToken = new();
+        _context.ConnectionId.Returns(connectionId);
+        _context.ConnectionAborted.Returns(cancellationToken);
+
+        IPlayer player = Substitute.For<IPlayer>();
+        IRoom room = Substitute.For<IRoom>();
+
+        player.Connected.Returns(true);
+        _roomManager.GetRoomByName(roomName).Returns(room);
+        room.GetPlayerWithName(playerName).Returns(player);
+
+        Exception ex = await Record.ExceptionAsync(
+            () => _chatHub.ConnectPlayer(roomName, playerName)
+        );
+
+        player.DidNotReceive().ConnectPlayer(connectionId, cancellationToken);
+        Assert.Null(ex);
+    }
+
+    [Fact]
     public async Task DisconnectPlayer_DisconnectsPlayer()
     {
         IPlayer player = AddContextPlayer();
@@ -93,7 +142,7 @@ public class ChatHubTests
 
         await _chatHub.DisconnectPlayer();
 
-        room.Received().RemovePlayer(player);
+        Assert.Null(_context.Items[ChatHub.PlayerContextIndex]);
     }
 
     [Fact]

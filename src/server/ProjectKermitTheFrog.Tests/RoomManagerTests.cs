@@ -138,7 +138,7 @@ public class RoomManagerTests
     //if a room is empty but then becomes not empty,
     //after expiration time passes the room should not have been removed.
     //in other words, it's testing that the expiration of an empty room
-    //gets cancelled when a player joins.
+    //gets cancelled when a player joins the room.
     [Fact]
     public async Task OnRoomBecomeNotEmpty_NotEmptyForTime_DoesNotRemoveRoom()
     {

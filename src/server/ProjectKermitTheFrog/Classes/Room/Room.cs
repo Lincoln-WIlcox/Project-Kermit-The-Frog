@@ -10,7 +10,7 @@ public interface IRoom
     void RemovePlayer(IPlayer player);
     bool HasPlayers();
     bool HasPlayer(IPlayer player);
-    bool HasPlayerWithName(string playerName);
+    IPlayer? GetPlayerWithName(string playerName);
     Task AddMessage(ChatMessage chatMessage);
     IReadOnlyCollection<IPlayer> GetPlayers();
     IReadOnlyCollection<ChatMessage> GetMessageHistory();
@@ -37,6 +37,9 @@ public class Room : IRoom
             return Task.CompletedTask;
         Players.Add(player);
         PlayerJoined?.Invoke(this, player);
+
+        player.PlayerConnected += SendMessagesCount;
+
         return _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId);
     }
 
@@ -58,16 +61,19 @@ public class Room : IRoom
         return Players.Contains(player);
     }
 
-    public bool HasPlayerWithName(string playerName)
+    public IPlayer? GetPlayerWithName(string playerName)
     {
-        return Players.Any(p => p.Name == playerName);
+        return Players.FirstOrDefault(p => p.Name == playerName);
     }
 
     public Task AddMessage(ChatMessage chatMessage)
     {
         ChatHistory.Add(chatMessage);
+
+        SendMessagesCount(chatMessage.Player);
+
         return _roomNotifier.SendMessage(
-            chatMessage.AuthorName,
+            chatMessage.Player.Name,
             chatMessage.Message,
             Players.Select(p => p.ConnectionId).ToArray()
         );
@@ -81,5 +87,18 @@ public class Room : IRoom
     public IReadOnlyCollection<IPlayer> GetPlayers()
     {
         return Players;
+    }
+
+    private void SendMessagesCount(IPlayer player)
+    {
+        int count = 0;
+
+        foreach (ChatMessage chatMessage in ChatHistory)
+        {
+            if (chatMessage.Player == player)
+                count++;
+        }
+
+        _roomNotifier.SetMessagesSentCount(count, player.ConnectionId);
     }
 }
