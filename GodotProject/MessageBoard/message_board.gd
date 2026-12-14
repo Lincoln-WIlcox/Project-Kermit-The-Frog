@@ -1,9 +1,12 @@
 class_name MessageBoard extends Control
 
+const MESSAGES_SENT_LABEL_STRING: String = "Messages Sent By You: "
+
 @export var message_board_message_packed_scene: PackedScene
 @onready var messages_container: VBoxContainer = %MessagesContainer
 @onready var message_content_field: TextEdit = %MessageContentField
 @onready var scroll_container: ScrollContainer = %ScrollContainer
+@onready var messages_sent_label: Label = %MessagesSentLabel
 
 signal message_sent(message_content: String)
 signal leave_pressed()
@@ -21,8 +24,11 @@ func clear_board() -> void:
 func set_board(message_history: Array) -> void:
 	clear_board()
 	
-	for message: Array in message_history:
-		post_message(message[0], message[1])
+	for message: Dictionary in message_history:
+		post_message(message.authorName, message.message)
+
+func set_messages_sent_count(count: int) -> void:
+	messages_sent_label.text = MESSAGES_SENT_LABEL_STRING + str(count)
 
 func _on_send_button_pressed():
 	var message_content: String = message_content_field.text

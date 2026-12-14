@@ -14,6 +14,7 @@ func _ready():
 	hub.on("RemoveRoomListing", func(room_name: String): room_list.remove_room_listing(room_name))
 	hub.on("SetRoomList", func(room_names: Array): room_list.set_room_list(room_names))
 	hub.on("SetMessageHistory", func(message_history: Array): message_board.set_board(message_history))
+	hub.on("SetMessagesSentCount", func(messages_count: int): message_board.set_messages_sent_count(messages_count))
 	
 	hub.connect_to_url(SERVER_URL)
 	await hub.connected
@@ -40,3 +41,4 @@ func _on_room_list_room_listing_posted(room_name: String):
 func _on_room_list_join_pressed(room_name: String, player_name: String):
 	hub.invoke("ConnectPlayer", [room_name, player_name])
 	_go_to_message_board()
+ 
