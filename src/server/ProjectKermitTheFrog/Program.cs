@@ -1,14 +1,8 @@
+using ProjectKermitTheFrog;
 using ProjectKermitTheFrog.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-builder.Services.AddControllers();
-
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddSignalR();
-
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(
@@ -24,24 +18,20 @@ builder.Services.AddCors(options =>
     );
 });
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSingleton<IRoomManager, RoomManager>();
+builder.Services.AddSingleton<IRoomManagerNotifier, RoomManagerNotifier<ChatHub, IGameClient>>();
+builder.Services.AddSingleton<IRoomFactory, RoomFactory>();
+builder.Services.AddSingleton<IRoomNotifier, RoomNotifier<ChatHub, IGameClient>>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+if (!app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
-
 app.UseCors("Frontend");
-
-//app.UseAuthorization();
-
-app.MapControllers();
 
 app.MapHub<ChatHub>("/chat");
 
