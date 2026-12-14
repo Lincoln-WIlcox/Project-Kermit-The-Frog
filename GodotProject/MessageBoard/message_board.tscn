@@ -40,6 +40,11 @@ unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "message"
 
+[node name="MessagesSentLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=2103061718]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Messages sent by you: 0"
+
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=943421677]
 layout_mode = 2
 theme_override_constants/margin_left = 50
