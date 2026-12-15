@@ -44,10 +44,17 @@ public class Room : IRoom
             SendMessagesCount(connectedPlayer);
         };
 
-        return Task.WhenAll(
-            _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId),
-            SendMessagesCount(player)
-        );
+        Task returnValue = Task.CompletedTask;
+
+        if (player.Connected)
+        {
+            returnValue = Task.WhenAll(
+                _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId),
+                SendMessagesCount(player)
+            );
+        }
+
+        return returnValue;
     }
 
     public void RemovePlayer(IPlayer player)

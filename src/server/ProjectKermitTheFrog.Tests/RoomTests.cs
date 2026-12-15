@@ -17,6 +17,7 @@ public class RoomTests
     public async Task AddPlayer_SetsMessageHistoryOfPlayer()
     {
         IPlayer player = Substitute.For<IPlayer>();
+        player.Connected.Returns(true);
 
         await _room.AddPlayer(player);
 
@@ -95,5 +96,27 @@ public class RoomTests
         }
 
         Assert.Same(Assert.Single(_room.GetPlayers()), player);
+    }
+
+    [Fact]
+    public void PlayerRejoins_SendsMessageHistoryAndCount()
+    {
+        IPlayer player = Substitute.For<IPlayer>();
+        string connectionId = "cid";
+        player.ConnectionId.Returns(connectionId);
+
+        player.Connected.Returns(false);
+
+        _room.AddPlayer(player);
+
+        player.PlayerConnected += Raise.Event<Action<IPlayer>>(player);
+        player.PlayerDisconnected += Raise.Event<Action<IPlayer>>(player);
+        player.PlayerConnected += Raise.Event<Action<IPlayer>>(player);
+
+        _roomNotifier
+            .Received(2)
+            .SetMessageHistory(Arg.Any<IReadOnlyCollection<ChatMessage>>(), connectionId);
+
+        _roomNotifier.Received(2).SetMessagesSentCount(Arg.Any<int>(), connectionId);
     }
 }
