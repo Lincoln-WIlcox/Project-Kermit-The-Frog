@@ -38,9 +38,16 @@ public class Room : IRoom
         Players.Add(player);
         PlayerJoined?.Invoke(this, player);
 
-        player.PlayerConnected += SendMessagesCount;
+        player.PlayerConnected += (IPlayer connectedPlayer) =>
+        {
+            _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId);
+            SendMessagesCount(connectedPlayer);
+        };
 
-        return _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId);
+        return Task.WhenAll(
+            _roomNotifier.SetMessageHistory(ChatHistory, player.ConnectionId),
+            SendMessagesCount(player)
+        );
     }
 
     public void RemovePlayer(IPlayer player)
@@ -89,7 +96,7 @@ public class Room : IRoom
         return Players;
     }
 
-    private void SendMessagesCount(IPlayer player)
+    private Task SendMessagesCount(IPlayer player)
     {
         int count = 0;
 
@@ -99,6 +106,6 @@ public class Room : IRoom
                 count++;
         }
 
-        _roomNotifier.SetMessagesSentCount(count, player.ConnectionId);
+        return _roomNotifier.SetMessagesSentCount(count, player.ConnectionId);
     }
 }
